@@ -49,6 +49,7 @@ Partial Class Form1
         '
         'TextBoxHiddenId
         '
+        Me.TextBoxHiddenId.HideSelection = False
         Me.TextBoxHiddenId.Location = New System.Drawing.Point(126, 98)
         Me.TextBoxHiddenId.Name = "TextBoxHiddenId"
         Me.TextBoxHiddenId.Size = New System.Drawing.Size(100, 20)
@@ -125,7 +126,7 @@ Partial Class Form1
         Me.DataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.DataGridView1.Location = New System.Drawing.Point(11, 440)
         Me.DataGridView1.Name = "DataGridView1"
-        Me.DataGridView1.Size = New System.Drawing.Size(545, 150)
+        Me.DataGridView1.Size = New System.Drawing.Size(445, 150)
         Me.DataGridView1.TabIndex = 10
         '
         'ButtonUpdate
@@ -143,14 +144,14 @@ Partial Class Form1
         Me.ButtonDelete.Name = "ButtonDelete"
         Me.ButtonDelete.Size = New System.Drawing.Size(178, 60)
         Me.ButtonDelete.TabIndex = 12
-        Me.ButtonDelete.Text = "Delete (Get Data)"
+        Me.ButtonDelete.Text = "Delete (Remove Existing Data)"
         Me.ButtonDelete.UseVisualStyleBackColor = True
         '
         'Form1
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(568, 602)
+        Me.ClientSize = New System.Drawing.Size(471, 662)
         Me.Controls.Add(Me.ButtonDelete)
         Me.Controls.Add(Me.ButtonUpdate)
         Me.Controls.Add(Me.DataGridView1)

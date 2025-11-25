@@ -18,15 +18,16 @@ Public Class Form1
     End Sub
 
     Private Sub ButtonCreate_Click(sender As Object, e As EventArgs) Handles ButtonCreate.Click
-        Dim query As String = "INSERT INTO 'crud_demo_d'.'student_tbl ('name', 'age', 'email') VALUES (@name, @age, @email);"
+        Dim query As String = "INSERT INTO `crud_demo_db`.`students_tbl` (`name`, `age`, `email`) VALUES (@name, @age, @email);"
         Try
             Using conn As New MySqlConnection("server=localhost; userid=root; password=root; database=crud_demo_db; ")
+                conn.Open()
                 Using cmd As New MySqlCommand(query, conn)
                     cmd.Parameters.AddWithValue("@name", TextBoxName.Text)
                     cmd.Parameters.AddWithValue("@age", CInt(TextBoxAge.Text))
                     cmd.Parameters.AddWithValue("@email", TextBoxEmail.Text)
                     cmd.ExecuteNonQuery()
-                    MessageBox.Show("Record insert succesful")
+                    MessageBox.Show("Record insert succesfully")
                     TextBoxName.Clear()
                     TextBoxAge.Clear()
                     TextBoxEmail.Clear()
@@ -67,24 +68,24 @@ Public Class Form1
     End Sub
 
     Private Sub ButtonUpdate_Click(sender As Object, e As EventArgs) Handles ButtonUpdate.Click
-        Dim query As String = "UPDATE 'crud_demo_d'.'student_tbl' 
-                                SET 'name'=@name, 
-                                'age'=@age, 
-                                'email'=@email 
-                                WHERE 'id'=@id;"
+        Dim query As String = "UPDATE `crud_demo_db`.`students_tbl` SET `name` = @name, `age` = @age, `email` = @email WHERE (`id` = @id);"
+
         Try
             Using conn As New MySqlConnection("server=localhost; userid=root; password=root; database=crud_demo_db; ")
+                conn.Open()
                 Using cmd As New MySqlCommand(query, conn)
-                    cmd.Parameters.AddWithValue("@id", CInt(TextBoxHiddenId.Text))
                     cmd.Parameters.AddWithValue("@name", TextBoxName.Text)
                     cmd.Parameters.AddWithValue("@age", CInt(TextBoxAge.Text))
                     cmd.Parameters.AddWithValue("@email", TextBoxEmail.Text)
+                    cmd.Parameters.AddWithValue("@id", CInt(TextBoxHiddenId.Text))
                     cmd.ExecuteNonQuery()
-                    MessageBox.Show("Record update succesful")
+                    MessageBox.Show("Record update succesfully")
                     TextBoxHiddenId.Clear()
                     TextBoxName.Clear()
                     TextBoxAge.Clear()
                     TextBoxEmail.Clear()
+                    TextBoxHiddenId.Clear()
+
 
                 End Using
             End Using
@@ -94,18 +95,23 @@ Public Class Form1
         End Try
     End Sub
 
-    Private Sub ButtonDelete_Click(sender As Object, e As EventArgs) Handles ButtonDelete.Click
-        Dim query As String = "DELETE FROM 'crud_demo_d'.'student_tbl' WHERE 'id'=@id;"
+
+    Private Sub ButtonDelete_Click_1(sender As Object, e As EventArgs) Handles ButtonDelete.Click
+        Dim query As String = "DELETE FROM `crud_demo_db`.`students_tbl` 
+                                SET is_deleted = 1 
+                                WHERE (`id` = @id);"
         Try
             Using conn As New MySqlConnection("server=localhost; userid=root; password=root; database=crud_demo_db; ")
+                conn.Open()
                 Using cmd As New MySqlCommand(query, conn)
                     cmd.Parameters.AddWithValue("@id", CInt(TextBoxHiddenId.Text))
                     cmd.ExecuteNonQuery()
-                    MessageBox.Show("Record delete succesful")
+                    MessageBox.Show("Record delete succesfully")
                     TextBoxHiddenId.Clear()
                     TextBoxName.Clear()
                     TextBoxAge.Clear()
                     TextBoxEmail.Clear()
+                    TextBoxHiddenId.Clear()
 
                 End Using
             End Using
